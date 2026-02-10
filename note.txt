@@ -1,0 +1,7 @@
+co ma być na serwerze:
+
+ - trasy rest
+ - usługi soap
+ - transakcje w bazie danych
+ - serializacja/deserializacja
+ - tokeny jwt

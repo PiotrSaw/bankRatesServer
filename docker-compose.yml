@@ -1,0 +1,59 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: my-mysql
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: mieszkania
+      MYSQL_USER: user
+      MYSQL_PASSWORD: haslo123
+    volumes:
+      - ./mieszkania.sql:/docker-entrypoint-initdb.d/mieszkania1.sql
+      - ./user.sql:/docker-entrypoint-initdb.d/user.sql
+    networks:
+      - appnet
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: my-node-server
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: mysql
+      DB_USER: user
+      DB_PASS: haslo123
+      DB_NAME: mieszkania
+      PORT: 8080
+      JWT_SECRET: supersecretpasswd123
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - appnet
+
+  client:
+    build:
+      context: ./KlientZRej
+      dockerfile: Dockerfile
+    container_name: my-react-client
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    networks:
+      - appnet
+
+networks:
+  appnet:

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions 
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://localhost:8080/soap?wsdl"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  targetNamespace="http://localhost:8080/soap?wsdl"
+  name="DataService">
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://localhost:8080/soap?wsdl">
+      
+      <!-- Request/Response for avgPriceAll -->
+      <xsd:element name="avgPriceAllRequest" type="tns:Empty"/>
+      <xsd:element name="avgPriceAllResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgPrice" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Request/Response for avgPriceTo40 -->
+      <xsd:element name="avgPriceTo40Request" type="tns:Empty"/>
+      <xsd:element name="avgPriceTo40Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgPrice" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Request/Response for avgPriceFrom40To60 -->
+      <xsd:element name="avgPriceFrom40To60Request" type="tns:Empty"/>
+      <xsd:element name="avgPriceFrom40To60Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgPrice" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Request/Response for avgPriceFrom60To80 -->
+      <xsd:element name="avgPriceFrom60To80Request" type="tns:Empty"/>
+      <xsd:element name="avgPriceFrom60To80Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgPrice" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Request/Response for avgPriceOver80 -->
+      <xsd:element name="avgPriceOver80Request" type="tns:Empty"/>
+      <xsd:element name="avgPriceOver80Response">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgPrice" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Request/Response for avgRateValueYear -->
+      <xsd:element name="avgRateValueYearRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="year" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="avgRateValueYearResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="avgRate" type="xsd:float"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <!-- Empty type for requests without parameters -->
+      <xsd:complexType name="Empty">
+        <xsd:sequence/>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- Messages for avgPriceAll -->
+  <wsdl:message name="avgPriceAllRequest">
+    <wsdl:part name="parameters" element="tns:avgPriceAllRequest"/>
+  </wsdl:message>
+  <wsdl:message name="avgPriceAllResponse">
+    <wsdl:part name="parameters" element="tns:avgPriceAllResponse"/>
+  </wsdl:message>
+  
+  <!-- Messages for avgPriceTo40 -->
+  <wsdl:message name="avgPriceTo40Request">
+    <wsdl:part name="parameters" element="tns:avgPriceTo40Request"/>
+  </wsdl:message>
+  <wsdl:message name="avgPriceTo40Response">
+    <wsdl:part name="parameters" element="tns:avgPriceTo40Response"/>
+  </wsdl:message>
+  
+  <!-- Messages for avgPriceFrom40To60 -->
+  <wsdl:message name="avgPriceFrom40To60Request">
+    <wsdl:part name="parameters" element="tns:avgPriceFrom40To60Request"/>
+  </wsdl:message>
+  <wsdl:message name="avgPriceFrom40To60Response">
+    <wsdl:part name="parameters" element="tns:avgPriceFrom40To60Response"/>
+  </wsdl:message>
+  
+  <!-- Messages for avgPriceFrom60To80 -->
+  <wsdl:message name="avgPriceFrom60To80Request">
+    <wsdl:part name="parameters" element="tns:avgPriceFrom60To80Request"/>
+  </wsdl:message>
+  <wsdl:message name="avgPriceFrom60To80Response">
+    <wsdl:part name="parameters" element="tns:avgPriceFrom60To80Response"/>
+  </wsdl:message>
+  
+  <!-- Messages for avgPriceOver80 -->
+  <wsdl:message name="avgPriceOver80Request">
+    <wsdl:part name="parameters" element="tns:avgPriceOver80Request"/>
+  </wsdl:message>
+  <wsdl:message name="avgPriceOver80Response">
+    <wsdl:part name="parameters" element="tns:avgPriceOver80Response"/>
+  </wsdl:message>
+  
+  <!-- Messages for avgRateValueYear -->
+  <wsdl:message name="avgRateValueYearRequest">
+    <wsdl:part name="parameters" element="tns:avgRateValueYearRequest"/>
+  </wsdl:message>
+  <wsdl:message name="avgRateValueYearResponse">
+    <wsdl:part name="parameters" element="tns:avgRateValueYearResponse"/>
+  </wsdl:message>
+
+  <wsdl:portType name="DataPort">
+    <wsdl:operation name="avgPriceAll">
+      <wsdl:input message="tns:avgPriceAllRequest"/>
+      <wsdl:output message="tns:avgPriceAllResponse"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceTo40">
+      <wsdl:input message="tns:avgPriceTo40Request"/>
+      <wsdl:output message="tns:avgPriceTo40Response"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceFrom40To60">
+      <wsdl:input message="tns:avgPriceFrom40To60Request"/>
+      <wsdl:output message="tns:avgPriceFrom40To60Response"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceFrom60To80">
+      <wsdl:input message="tns:avgPriceFrom60To80Request"/>
+      <wsdl:output message="tns:avgPriceFrom60To80Response"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceOver80">
+      <wsdl:input message="tns:avgPriceOver80Request"/>
+      <wsdl:output message="tns:avgPriceOver80Response"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgRateValueYear">
+      <wsdl:input message="tns:avgRateValueYearRequest"/>
+      <wsdl:output message="tns:avgRateValueYearResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="DataPortBinding" type="tns:DataPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    
+    <wsdl:operation name="avgPriceAll">
+      <soap:operation soapAction="http://localhost:8080/soap/avgPriceAll"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceTo40">
+      <soap:operation soapAction="http://localhost:8080/soap/avgPriceTo40"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceFrom40To60">
+      <soap:operation soapAction="http://localhost:8080/soap/avgPriceFrom40To60"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceFrom60To80">
+      <soap:operation soapAction="http://localhost:8080/soap/avgPriceFrom60To80"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgPriceOver80">
+      <soap:operation soapAction="http://localhost:8080/soap/avgPriceOver80"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    <wsdl:operation name="avgRateValueYear">
+      <soap:operation soapAction="http://localhost:8080/soap/avgRateValueYear"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="DataService">
+    <wsdl:port name="DataPort" binding="tns:DataPortBinding">
+      <soap:address location="http://localhost:8080/soap"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
